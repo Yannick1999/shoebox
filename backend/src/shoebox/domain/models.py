@@ -161,11 +161,18 @@ class SourceFile(DomainModel):
 class Report(DomainModel):
     """The consolidated output of the pipeline.
 
-    `generated_at` is supplied by the caller (API layer) so that the pipeline
-    itself remains pure: same input + same `generated_at` -> same Report.
+    `today` and `generated_at` are both supplied by the caller (API layer) so
+    that the pipeline itself remains pure: same input + same clock -> same Report.
+
+    - `today` is the as-of date used by the outstanding-invoice detector and any
+      UI element that displays "N days late". The demo path pins it to the end
+      of the period being analyzed so the lateness numbers stay meaningful.
+    - `generated_at` is when the pipeline actually ran. It is informational and
+      used only for the report footer; it never affects derived values.
     """
 
     period: str
+    today: date
     generated_at: datetime
 
     bottom_line: BottomLine
@@ -181,6 +188,7 @@ class Report(DomainModel):
         cls,
         *,
         period: str,
+        today: date,
         generated_at: datetime,
         bottom_line: BottomLine,
         transactions: list[Transaction],
@@ -193,6 +201,7 @@ class Report(DomainModel):
         """Build a Report with all collections sorted for deterministic JSON output."""
         return cls(
             period=period,
+            today=today,
             generated_at=generated_at,
             bottom_line=bottom_line,
             transactions=tuple(sorted(transactions, key=lambda t: (t.date, t.id))),

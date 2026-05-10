@@ -336,6 +336,7 @@
         'path': 'pharmacy.png',
       }),
     ]),
+    'today': '2025-05-10',
     'todos': list([
       dict({
         'deadline': None,

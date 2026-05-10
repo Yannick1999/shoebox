@@ -9,9 +9,14 @@ export function Outstanding({ invoices, today }) {
 
   return (
     <section className="bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
-      <div className="bg-amber-50 border-b border-amber-100 px-6 py-4 flex items-baseline justify-between">
+      <div className="bg-amber-50 border-b border-amber-100 px-6 py-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="font-semibold text-amber-900 flex items-center gap-2">
           <span>⚠</span> {t('outstanding.title')}
+          {today && (
+            <span className="text-xs font-normal text-amber-700">
+              · {t('outstanding.as_of', { date: formatDate(today) })}
+            </span>
+          )}
         </h2>
         <p className="text-sm text-amber-800 font-mono tabular-nums">
           {formatMoney(total)} {t('outstanding.suffix')}

@@ -45,6 +45,7 @@ const messages = {
 
     'outstanding.title': "Money you're owed",
     'outstanding.suffix': 'outstanding',
+    'outstanding.as_of': 'as of {date}',
     'outstanding.sent': 'Sent',
     'outstanding.days_late': '{n} days late',
 
@@ -165,6 +166,7 @@ const messages = {
 
     'outstanding.title': 'Ce qu\'on vous doit',
     'outstanding.suffix': 'à recevoir',
+    'outstanding.as_of': 'au {date}',
     'outstanding.sent': 'Envoyée le',
     'outstanding.days_late': '{n} jours de retard',
 

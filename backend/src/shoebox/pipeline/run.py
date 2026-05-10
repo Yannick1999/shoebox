@@ -98,6 +98,7 @@ def build_report(
 
     return Report.build(
         period=period,
+        today=today,
         generated_at=generated_at,
         bottom_line=bottom_line,
         transactions=classified,

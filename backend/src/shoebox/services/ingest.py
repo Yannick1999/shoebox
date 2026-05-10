@@ -17,6 +17,13 @@ from shoebox.settings import Settings
 
 _IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp", ".heic"}
 
+# When the bundled demo data is loaded, pin "today" to the end of Q1 + a 30-day
+# collection grace period. Otherwise the wall clock makes Q1 2025 invoices
+# look hundreds of days overdue, which is technically correct but useless for
+# evaluating the tool. The freelancer is reading this report at quarter-close,
+# not from the future.
+_DEMO_AS_OF_DATE = date(2025, 4, 30)
+
 
 def ingest_demo(settings: Settings, *, today: date | None = None) -> Report:
     """Run the pipeline against the bundled demo data."""
@@ -29,7 +36,7 @@ def ingest_demo(settings: Settings, *, today: date | None = None) -> Report:
         invoices_xlsx=_first_or_none(base.glob("invoices*.xlsx")),
         notes_txt=_first_or_none(base.glob("notes*.txt")),
         receipts_dir=base / "receipts" if (base / "receipts").exists() else None,
-        today=today,
+        today=today or _DEMO_AS_OF_DATE,
     )
 
 

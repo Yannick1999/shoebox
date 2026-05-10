@@ -9,7 +9,7 @@ import { Overrides } from './Overrides'
 export function Dashboard({ report, onOverride, onUndo, onReset }) {
   const { t } = useT()
   const { formatDateTime } = useFormatters()
-  const today = report.generated_at?.split('T')[0]
+  const today = report.today  // as-of date for lateness calc (set by backend; demo path pins it to 2025-04-30)
 
   return (
     <div className="min-h-screen bg-zinc-50">
